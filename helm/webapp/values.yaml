@@ -1,0 +1,48 @@
+python:
+  image:
+    repository: knono12/python-homework
+    tag: "1.0"
+  replicas: 2
+  containerPort: 5000
+  servicePort: 8080
+  resources:
+    requests:
+      cpu: "100m"
+      memory: "128Mi"
+    limits:
+      cpu: "500m"
+      memory: "256Mi"
+
+nginx:
+  image:
+    repository: nginx
+    tag: "latest"
+  replicas: 1
+  servicePort: 80
+  nodePort: 31212
+  pageTitle: "Kubernetes Two-Tier Web Application (Helm)"
+  resources:
+    requests:
+      cpu: "50m"
+      memory: "64Mi"
+    limits:
+      cpu: "250m"
+      memory: "128Mi"
+
+loadGenerator:
+  replicas: 1
+  requestInterval: "1"
+  computeDuration: "5"
+  concurrentRequests: "3"
+  resources:
+    requests:
+      cpu: "50m"
+      memory: "64Mi"
+    limits:
+      cpu: "200m"
+      memory: "128Mi"
+
+hpa:
+  minReplicas: 2
+  maxReplicas: 5
+  targetCPUUtilizationPercentage: 50

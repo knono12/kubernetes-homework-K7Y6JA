@@ -1,0 +1,5 @@
+*.pem
+*:Zone.Identifier
+__pycache__/
+*.pyc
+.DS_Store

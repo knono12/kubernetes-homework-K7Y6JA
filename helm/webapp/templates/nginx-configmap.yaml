@@ -1,0 +1,45 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: nginx-config
+  namespace: {{ .Release.Namespace }}
+data:
+  nginx.conf: |
+    server {
+        listen 80;
+
+        location / {
+            root /usr/share/nginx/html;
+            index index.html;
+        }
+
+        location /api/ {
+            proxy_pass http://python-backend:{{ .Values.python.servicePort }};
+            proxy_set_header Host $host;
+            proxy_set_header X-Real-IP $remote_addr;
+        }
+
+        location /health {
+            proxy_pass http://python-backend:{{ .Values.python.servicePort }};
+            proxy_set_header Host $host;
+            proxy_set_header X-Real-IP $remote_addr;
+        }
+    }
+  index.html: |
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>Kubernetes Homework</title>
+    </head>
+    <body>
+        <h1>{{ .Values.nginx.pageTitle }}</h1>
+        <p>Nginx Frontend &amp; Python Backend (Deployed with Helm)</p>
+        <ul>
+            <li><a href="/api/message">Get Backend Message (/api/message)</a></li>
+            <li><a href="/api/info">Get Backend Info (/api/info)</a></li>
+            <li><a href="/api/compute?seconds=5">Run CPU Calculation - 5s (/api/compute)</a></li>
+            <li><a href="/health">Health Check (/health)</a></li>
+        </ul>
+    </body>
+    </html>
