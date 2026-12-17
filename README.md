@@ -379,7 +379,7 @@ A `helm uninstall` törli a Helm release metaadatait, valamint **minden olyan Ku
 #### Docker image build és feltöltés
 ![Docker build és push](screenshots/00_docker_build_push.png)
 
-#### Nginx frontend és Python backend terheléselosztás
+#### Nginx frontend és Python backend
 ![Nginx frontend](screenshots/01_nginx_frontend.png)
 ![Python backend eltérő hostname-ek és compute végpont](screenshots/02_python_backend-diff_hostnames.png)
 
